@@ -1,0 +1,7 @@
+packages: .
+
+source-repository-package
+    type: git
+    location: https://github.com/monadicsystems/okapi
+    tag: 9e256646b25684929ef53f5a70e9bab08078629f
+    subdir: lib/

@@ -1,0 +1,54 @@
+cabal-version:      3.0
+name:               hsai
+version:            0.1.0.0
+synopsis:           AI SDK
+homepage:           https://github.com/monadicsystems/hsai
+license:            BSD-3-Clause
+license-file:       LICENSE
+author:             Isaac Hiram Lopez Diaz
+maintainer:         isaac@ih1d.com
+category:           API
+build-type:         Simple
+extra-doc-files:    
+    CHANGELOG.md
+    README.md
+-- extra-source-files:
+
+common warnings
+    ghc-options: -Wall
+
+common ghc-exts
+    default-extensions:
+        OverloadedStrings
+        OverloadedRecordDot
+library
+    import:           ghc-exts, warnings
+    exposed-modules:
+        Anthropic.Messages
+        Anthropic.Types
+        Anthropic.Tools
+    build-depends:    base ^>=4.20.2.0
+                    , aeson
+                    , bytestring
+                    , text
+                    , okapi
+                    , http-client
+                    , http-client-tls
+                    , http-types
+                    , openapi3
+                    , vector
+                    , containers
+    hs-source-dirs:   src
+    default-language: GHC2024
+
+test-suite hsai-test
+    import:           warnings
+    default-language: GHC2024
+    -- other-modules:
+    -- other-extensions:
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Main.hs
+    build-depends:
+        base ^>=4.20.2.0,
+        hsai
