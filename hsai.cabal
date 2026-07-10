@@ -27,6 +27,11 @@ executable hsai
     main-is:          Main.hs  
     other-modules:
         Message
+        Message.Content
+        Message.Encoding
+        Message.Model
+        Message.MessageParam
+        Message.Shared
     build-depends:    base ^>=4.20.2.0
                     , aeson
                     , bytestring
@@ -38,5 +43,7 @@ executable hsai
                     , openapi3
                     , vector
                     , containers
+                    , async
+                    , stm
     hs-source-dirs:   src
     default-language: GHC2024

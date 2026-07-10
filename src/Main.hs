@@ -12,11 +12,12 @@ import Data.Aeson qualified as Aeson
 import Data.ByteString.Char8 qualified as C8
 import Data.ByteString.Lazy qualified as LBS
 import Data.ByteString.Lazy.Char8 qualified as LBS8
-import Data.OpenApi (ToSchema)
 import Data.Text (Text, pack)
 import Data.Text.IO qualified as TIO
+import Data.Vector (Vector, empty, fromList, toList)
 import GHC.Generics (Generic)
-import Message
+import Message (ContentBlock (..), Message (..))
+import Message.MessageParam (Content (..), MessageParam (..), MessageParams, Role (..), messageParams)
 import Network.HTTP.Client qualified as HC
 import Network.HTTP.Client.TLS (tlsManagerSettings)
 import Network.HTTP.Types qualified as HTTP
@@ -28,18 +29,11 @@ import Okapi.Record.Tree (Request (..))
 import System.Environment
 import System.IO (BufferMode (NoBuffering), hSetBuffering, stdout)
 
-data MessageParams = MessageParams
-    { model :: Text
-    , messages :: [MessageParam]
-    , max_tokens :: Integer
-    }
-    deriving (Generic, Aeson.FromJSON, Aeson.ToJSON, ToSchema)
-
-data MessageParam = MessageParam
-    { content :: Text
-    , role :: Text
-    }
-    deriving (Generic, Aeson.FromJSON, Aeson.ToJSON, ToSchema)
+-- | The text of the first text block in a response, if any.
+firstText :: Vector ContentBlock -> Maybe Text
+firstText bs = case [t | TextBlock{text = t} <- toList bs] of
+    (x : _) -> Just x
+    [] -> Nothing
 
 createMessageReq key =
     requestPOST
@@ -94,15 +88,16 @@ main :: IO ()
 main = do
     hSetBuffering stdout NoBuffering
     c <- newClient
-    let history = []
-        loop h = do
+    let loop h = do
             putStr "you> "
             l <- pack <$> getLine
-            res <- Aeson.decode @Message <$> createMessage c MessageParams{model = "claude-opus-4-6", messages = history ++ [MessageParam l "user"], max_tokens = 1024}
-            case res of
-                Nothing -> putStr "parsing failed" >> loop h
-                Just (Message _ _ ((ContentBlock _ t) : _) _ r _ _ _ _ _) -> do
-                    TIO.putStr $ "chat> " <> t <> "\n"
-                    let h' = h ++ [MessageParam t r]
-                    loop h'
-    loop history
+            let msgs = h <> fromList [MessageParam{role = User, content = ContentText l}]
+            bs <- createMessage c (messageParams "claude-opus-4-8" 1024 msgs)
+            case Aeson.eitherDecode bs :: Either String Message of
+                Left err -> putStr ("parsing failed: " <> err <> "\n") >> loop h
+                Right msg -> case firstText msg.content of
+                    Nothing -> putStr "no text in response\n" >> loop h
+                    Just t -> do
+                        TIO.putStr $ "chat> " <> t <> "\n"
+                        loop (msgs <> fromList [MessageParam{role = msg.role, content = ContentText t}])
+    loop empty
