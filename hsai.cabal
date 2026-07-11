@@ -26,15 +26,19 @@ executable hsai
     import:           ghc-exts, warnings
     main-is:          Main.hs  
     other-modules:
-        Message
-        Message.Content
-        Message.Encoding
-        Message.Model
-        Message.MessageParam
-        Message.Shared
+        Anthropic
+        Anthropic.Client
+        Anthropic.Error
+        Anthropic.Message
+        Anthropic.Message.Content
+        Anthropic.Message.Encoding
+        Anthropic.Message.Model
+        Anthropic.Message.MessageParam
+        Anthropic.Message.Shared
     build-depends:    base ^>=4.20.2.0
                     , aeson
                     , bytestring
+                    , directory
                     , text
                     , okapi
                     , http-client
@@ -44,6 +48,6 @@ executable hsai
                     , vector
                     , containers
                     , async
-                    , stm
+                    , dotenv-micro
     hs-source-dirs:   src
     default-language: GHC2024

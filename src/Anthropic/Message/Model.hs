@@ -2,10 +2,11 @@
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 
--- | The @model@ identifier. Kept as a 'Text' newtype so any current or future
--- model string (defaulting to @claude-opus-4-8@) round-trips without an enum
--- update. 'IsString' lets call sites keep using string literals.
-module Message.Model (Model (..)) where
+{- | The @model@ identifier. Kept as a 'Text' newtype so any current or future
+model string (defaulting to @claude-opus-4-8@) round-trips without an enum
+update. 'IsString' lets call sites keep using string literals.
+-}
+module Anthropic.Message.Model (Model (..)) where
 
 import Data.Aeson (FromJSON, ToJSON)
 import Data.OpenApi (ToSchema (..))

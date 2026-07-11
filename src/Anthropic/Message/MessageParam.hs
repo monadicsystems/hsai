@@ -6,39 +6,39 @@
 {- | The request side of the Messages API: the @POST /v1/messages@ body
 ('MessageParams') and its constituent parameter types.
 -}
-module Message.MessageParam
-    ( -- * Request body
-      MessageParams (..)
-    , MessageParam (..)
-    , messageParams
+module Anthropic.Message.MessageParam (
+    -- * Request body
+    MessageParams (..),
+    MessageParam (..),
+    messageParams,
 
-      -- * Parameters
-    , Metadata (..)
-    , OutputConfig (..)
-    , Effort (..)
-    , JSONOutputFormat (..)
-    , ServiceTier (..)
-    , ThinkingConfigParam (..)
-    , ToolChoice (..)
-    , ToolUnion (..)
+    -- * Parameters
+    Metadata (..),
+    OutputConfig (..),
+    Effort (..),
+    JSONOutputFormat (..),
+    ServiceTier (..),
+    ThinkingConfigParam (..),
+    ToolChoice (..),
+    ToolUnion (..),
 
-      -- * Re-exports
-    , Content (..)
-    , Role (..)
-    , CacheControlEphemeral (..)
-    , TimeToLive (..)
-    ) where
+    -- * Re-exports
+    Content (..),
+    Role (..),
+    CacheControlEphemeral (..),
+    TimeToLive (..),
+) where
 
+import Anthropic.Message.Content (Content (..))
+import Anthropic.Message.Encoding (RawJSON, anthropicOptions, dropPrefix, enumOptions, taggedOptions)
+import Anthropic.Message.Model (Model)
+import Anthropic.Message.Shared (CacheControlEphemeral (..), Role (..), TimeToLive (..))
 import Data.Aeson (FromJSON (..), ToJSON (..), genericParseJSON, genericToJSON)
 import Data.Aeson qualified as Aeson
 import Data.OpenApi (ToSchema (..), fromAesonOptions, genericDeclareNamedSchema)
 import Data.Text (Text)
 import Data.Vector (Vector)
 import GHC.Generics (Generic)
-import Message.Content (Content (..))
-import Message.Encoding (RawJSON, anthropicOptions, dropPrefix, enumOptions, taggedOptions)
-import Message.Model (Model)
-import Message.Shared (CacheControlEphemeral (..), Role (..), TimeToLive (..))
 
 -- | A single message in the request.
 data MessageParam = MessageParam
@@ -54,8 +54,9 @@ instance FromJSON MessageParam where
 instance ToSchema MessageParam where
     declareNamedSchema = genericDeclareNamedSchema (fromAesonOptions anthropicOptions)
 
--- | The @POST /v1/messages@ request body. Only @model@, @messages@, and
--- @max_tokens@ are required; the rest are optional and omitted when 'Nothing'.
+{- | The @POST /v1/messages@ request body. Only @model@, @messages@, and
+@max_tokens@ are required; the rest are optional and omitted when 'Nothing'.
+-}
 data MessageParams = MessageParams
     { maxTokens :: Integer
     , messages :: Vector MessageParam
@@ -200,8 +201,9 @@ instance FromJSON ToolChoice where
 instance ToSchema ToolChoice where
     declareNamedSchema = genericDeclareNamedSchema (fromAesonOptions toolChoiceOptions)
 
--- | A tool the model may call. Currently the client-defined custom tool; the
--- server-hosted tool variants (web search, code execution, …) are future work.
+{- | A tool the model may call. Currently the client-defined custom tool; the
+server-hosted tool variants (web search, code execution, …) are future work.
+-}
 data ToolUnion = Tool
     { name :: Text
     , description :: Maybe Text

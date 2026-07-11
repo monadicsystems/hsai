@@ -10,22 +10,22 @@ underscore escaping reserved words (@type_@, @data_@). These 'Aeson.Options'
 translate between the two so every request/response type derives its JSON and
 'ToSchema' instances the same way.
 -}
-module Message.Encoding
-    ( -- * Aeson options
-      anthropicOptions
-    , passthroughOptions
-    , enumOptions
-    , taggedOptions
-    , untaggedOptions
+module Anthropic.Message.Encoding (
+    -- * Aeson options
+    anthropicOptions,
+    passthroughOptions,
+    enumOptions,
+    taggedOptions,
+    untaggedOptions,
 
-      -- * Name mangling helpers
-    , stripTrailingUnderscore
-    , dropPrefix
-    , dropSuffix
+    -- * Name mangling helpers
+    stripTrailingUnderscore,
+    dropPrefix,
+    dropSuffix,
 
-      -- * Arbitrary JSON payloads
-    , RawJSON (..)
-    ) where
+    -- * Arbitrary JSON payloads
+    RawJSON (..),
+) where
 
 import Data.Aeson (FromJSON (..), Options (..), SumEncoding (..), ToJSON (..), Value, camelTo2, defaultOptions)
 import Data.List (isSuffixOf, stripPrefix)

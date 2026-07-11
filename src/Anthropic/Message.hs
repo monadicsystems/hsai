@@ -6,33 +6,33 @@
 {- | The response side of the Messages API: the @Message@ object returned by
 @POST /v1/messages@ and its constituent types.
 -}
-module Message
-    ( Message (..)
-    , Container (..)
-    , StopReason (..)
-    , RefusalStopDetails (..)
-    , Category (..)
-    , Usage (..)
-    , CacheCreation (..)
-    , ServerToolUsage (..)
-    , OutputTokensDetails (..)
-    , ServiceTier (..)
+module Anthropic.Message (
+    Message (..),
+    Container (..),
+    StopReason (..),
+    RefusalStopDetails (..),
+    Category (..),
+    Usage (..),
+    CacheCreation (..),
+    ServerToolUsage (..),
+    OutputTokensDetails (..),
+    ServiceTier (..),
 
-      -- * Re-exports
-    , ContentBlock (..)
-    , Role (..)
-    , Model (..)
-    ) where
+    -- * Re-exports
+    ContentBlock (..),
+    Role (..),
+    Model (..),
+) where
 
+import Anthropic.Message.Content (ContentBlock (..))
+import Anthropic.Message.Encoding (anthropicOptions, enumOptions, passthroughOptions)
+import Anthropic.Message.Model (Model (..))
+import Anthropic.Message.Shared (Role (..))
 import Data.Aeson (FromJSON (..), ToJSON (..), genericParseJSON, genericToJSON)
 import Data.OpenApi (ToSchema (..), fromAesonOptions, genericDeclareNamedSchema)
 import Data.Text (Text)
 import Data.Vector (Vector)
 import GHC.Generics (Generic)
-import Message.Content (ContentBlock (..))
-import Message.Encoding (anthropicOptions, enumOptions, passthroughOptions)
-import Message.Model (Model (..))
-import Message.Shared (Role (..))
 
 -- | A response from @POST /v1/messages@.
 data Message = Message
@@ -134,8 +134,9 @@ instance FromJSON Usage where
 instance ToSchema Usage where
     declareNamedSchema = genericDeclareNamedSchema (fromAesonOptions anthropicOptions)
 
--- | Breakdown of tokens written to the prompt cache, by TTL. The @5m@/@1h@ keys
--- can't be produced by 'camelTo2', so the fields are spelled as the wire keys.
+{- | Breakdown of tokens written to the prompt cache, by TTL. The @5m@/@1h@ keys
+can't be produced by 'camelTo2', so the fields are spelled as the wire keys.
+-}
 data CacheCreation = CacheCreation
     { ephemeral_5m_input_tokens :: Maybe Integer
     , ephemeral_1h_input_tokens :: Maybe Integer

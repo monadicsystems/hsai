@@ -15,20 +15,20 @@ Field names are shared across many block variants (@cache_control@, @tool_use_id
 value namespace, and 'OverloadedRecordDot' / record patterns are used to read
 them at the use site.
 -}
-module Message.Content
-    ( Content (..)
-    , ContentBlock (..)
-    , ContentBlockParam (..)
-    ) where
+module Anthropic.Message.Content (
+    Content (..),
+    ContentBlock (..),
+    ContentBlockParam (..),
+) where
 
+import Anthropic.Message.Encoding (RawJSON, dropSuffix, taggedOptions, untaggedOptions)
+import Anthropic.Message.Shared (CacheControlEphemeral)
 import Data.Aeson (FromJSON (..), ToJSON (..), genericParseJSON, genericToJSON)
 import Data.Aeson qualified as Aeson
 import Data.OpenApi (ToSchema (..), fromAesonOptions, genericDeclareNamedSchema)
 import Data.Text (Text)
 import Data.Vector (Vector)
 import GHC.Generics (Generic)
-import Message.Encoding (RawJSON, dropSuffix, taggedOptions, untaggedOptions)
-import Message.Shared (CacheControlEphemeral)
 
 -- | Message content: a bare string, or an array of request content blocks.
 data Content

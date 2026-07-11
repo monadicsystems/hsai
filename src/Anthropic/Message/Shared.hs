@@ -2,22 +2,22 @@
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE NoFieldSelectors #-}
 {-# LANGUAGE OverloadedStrings #-}
+{-# LANGUAGE NoFieldSelectors #-}
 
 -- | Types shared by both the request and response sides of the Messages API.
-module Message.Shared
-    ( Role (..)
-    , CacheControlEphemeral (..)
-    , TimeToLive (..)
-    , ephemeral
-    ) where
+module Anthropic.Message.Shared (
+    Role (..),
+    CacheControlEphemeral (..),
+    TimeToLive (..),
+    ephemeral,
+) where
 
+import Anthropic.Message.Encoding (anthropicOptions, enumOptions)
 import Data.Aeson (FromJSON (..), Options (..), ToJSON (..), genericParseJSON, genericToJSON)
 import Data.OpenApi (ToSchema (..), fromAesonOptions, genericDeclareNamedSchema)
 import Data.Text (Text)
 import GHC.Generics (Generic)
-import Message.Encoding (anthropicOptions, enumOptions)
 
 -- | The author of a message.
 data Role = User | Assistant
@@ -34,8 +34,9 @@ instance ToSchema Role where
 data TimeToLive = FiveM | OneH
     deriving stock (Eq, Show, Generic)
 
--- | @FiveM@/@OneH@ serialize as Anthropic's @"5m"@/@"1h"@, which 'camelTo2'
--- can't produce, so this union gets its own tag modifier.
+{- | @FiveM@/@OneH@ serialize as Anthropic's @"5m"@/@"1h"@, which 'camelTo2'
+can't produce, so this union gets its own tag modifier.
+-}
 timeToLiveOptions :: Options
 timeToLiveOptions =
     enumOptions
