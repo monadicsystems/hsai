@@ -29,18 +29,20 @@ executable hsai
         Anthropic
         Anthropic.Client
         Anthropic.Error
+        Anthropic.Encoding
         Anthropic.Message
         Anthropic.Message.Content
-        Anthropic.Message.Encoding
         Anthropic.Message.Model
         Anthropic.Message.MessageParam
         Anthropic.Message.Shared
+        Anthropic.Stream
+        Anthropic.Stream.Delta
+        Anthropic.Stream.StreamEvent
     build-depends:    base ^>=4.20.2.0
                     , aeson
                     , bytestring
                     , directory
                     , text
-                    , okapi
                     , http-client
                     , http-client-tls
                     , http-types
@@ -48,6 +50,7 @@ executable hsai
                     , vector
                     , containers
                     , async
+                    , stm
                     , dotenv-micro
     hs-source-dirs:   src
     default-language: GHC2024

@@ -13,7 +13,7 @@ module Anthropic.Message.Shared (
     ephemeral,
 ) where
 
-import Anthropic.Message.Encoding (anthropicOptions, enumOptions)
+import Anthropic.Encoding (anthropicOptions, enumOptions)
 import Data.Aeson (FromJSON (..), Options (..), ToJSON (..), genericParseJSON, genericToJSON)
 import Data.OpenApi (ToSchema (..), fromAesonOptions, genericDeclareNamedSchema)
 import Data.Text (Text)

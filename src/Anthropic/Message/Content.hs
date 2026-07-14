@@ -21,7 +21,7 @@ module Anthropic.Message.Content (
     ContentBlockParam (..),
 ) where
 
-import Anthropic.Message.Encoding (RawJSON, dropSuffix, taggedOptions, untaggedOptions)
+import Anthropic.Encoding (RawJSON, dropSuffix, taggedOptions, untaggedOptions)
 import Anthropic.Message.Shared (CacheControlEphemeral)
 import Data.Aeson (FromJSON (..), ToJSON (..), genericParseJSON, genericToJSON)
 import Data.Aeson qualified as Aeson

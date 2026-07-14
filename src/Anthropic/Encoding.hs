@@ -10,7 +10,7 @@ underscore escaping reserved words (@type_@, @data_@). These 'Aeson.Options'
 translate between the two so every request/response type derives its JSON and
 'ToSchema' instances the same way.
 -}
-module Anthropic.Message.Encoding (
+module Anthropic.Encoding (
     -- * Aeson options
     anthropicOptions,
     passthroughOptions,

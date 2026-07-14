@@ -24,8 +24,8 @@ module Anthropic.Message (
     Model (..),
 ) where
 
-import Anthropic.Message.Content (ContentBlock (..))
-import Anthropic.Message.Encoding (anthropicOptions, enumOptions, passthroughOptions)
+import Anthropic.Encoding (anthropicOptions, enumOptions, passthroughOptions)
+import Anthropic.Message.Content
 import Anthropic.Message.Model (Model (..))
 import Anthropic.Message.Shared (Role (..))
 import Data.Aeson (FromJSON (..), ToJSON (..), genericParseJSON, genericToJSON)

@@ -29,8 +29,8 @@ module Anthropic.Message.MessageParam (
     TimeToLive (..),
 ) where
 
+import Anthropic.Encoding (RawJSON, anthropicOptions, dropPrefix, enumOptions, taggedOptions)
 import Anthropic.Message.Content (Content (..))
-import Anthropic.Message.Encoding (RawJSON, anthropicOptions, dropPrefix, enumOptions, taggedOptions)
 import Anthropic.Message.Model (Model)
 import Anthropic.Message.Shared (CacheControlEphemeral (..), Role (..), TimeToLive (..))
 import Data.Aeson (FromJSON (..), ToJSON (..), genericParseJSON, genericToJSON)

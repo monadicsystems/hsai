@@ -1,10 +1,13 @@
+{-# LANGUAGE DeriveAnyClass #-}
+
 module Anthropic.Client where
 
 import Anthropic.Error
-
+import Anthropic.Message.MessageParam (MessageParams)
 import Control.Exception (throwIO)
+import Data.Aeson qualified as A
 import Data.ByteString (ByteString)
-import Data.Text (Text, pack)
+import Data.Text (Text, pack, unpack)
 import Data.Text.Encoding (encodeUtf8)
 import DotEnv.Micro (loadDotEnv)
 import Network.HTTP.Client
@@ -28,11 +31,11 @@ withKeyFilePath :: FilePath -> Settings -> Settings
 withKeyFilePath fp s = s{apiKeySource = FromFile fp}
 
 withUrl :: Text -> Settings -> Settings
-withUrl u s = s{baseUrl = u}
+withUrl u s = s{urlSource = u}
 
 data Settings = Settings
     { apiKeySource :: ApiKeySource
-    , baseUrl :: Text
+    , urlSource :: Text
     }
 
 data AnthropicClient = AnthropicClient
@@ -61,11 +64,18 @@ newClient :: Settings -> IO AnthropicClient
 newClient settings = do
     mgr <- newManager tlsManagerSettings
     key <- resolveKey (apiKeySource settings)
-    pure $ AnthropicClient mgr key (baseUrl settings)
+    pure $ AnthropicClient mgr key (urlSource settings)
 
-{- | The text of the first text block in a response, if any.
-firstText :: Vector ContentBlock -> Maybe Text
-firstText bs = case [t | TextBlock{text = t} <- toList bs] of
-    (x : _) -> Just x
-    [] -> Nothing
--}
+-- | A @POST /messages@ request carrying @params@ as its JSON body.
+messageRequest :: AnthropicClient -> MessageParams -> IO Request
+messageRequest c params = do
+    initReq <- parseRequest ("POST " <> unpack (url c) <> "/messages")
+    pure
+        initReq
+            { requestHeaders =
+                [ ("x-api-key", apiKey c)
+                , ("anthropic-version", "2023-06-01")
+                , ("content-type", "application/json")
+                ]
+            , requestBody = RequestBodyLBS (A.encode params)
+            }
